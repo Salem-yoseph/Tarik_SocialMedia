@@ -19,6 +19,13 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-this-secret-in-pro
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 const MAX_UPLOAD_SIZE_MB = Number(process.env.MAX_UPLOAD_SIZE_MB) || 5;
 const MAX_UPLOAD_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024;
+
+const EMAIL_HOST = (process.env.EMAIL_HOST || '').trim();
+const EMAIL_PORT = Number(process.env.EMAIL_PORT) || 587;
+const EMAIL_USER = (process.env.EMAIL_USER || '').trim();
+const EMAIL_PASS = (process.env.EMAIL_PASS || '').trim();
+const APP_URL = (process.env.APP_URL || `http://localhost:${PORT}`).trim().replace(/\/+$/, '');
+
 const ALLOWED_IMAGE_TYPES = new Set([
   'image/jpeg',
   'image/jpg',
@@ -37,6 +44,11 @@ module.exports = {
   JWT_EXPIRES_IN,
   MAX_UPLOAD_SIZE_MB,
   MAX_UPLOAD_BYTES,
+  EMAIL_HOST,
+  EMAIL_PORT,
+  EMAIL_USER,
+  EMAIL_PASS,
+  APP_URL,
   ALLOWED_IMAGE_TYPES,
   ALLOWED_IMAGE_EXTENSIONS,
 };

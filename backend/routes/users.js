@@ -121,6 +121,7 @@ function handleUpdateMe(req, res, next) {
       user: {
         ...formatPublicUser(updated),
         email: current.email,
+        emailVerified: Boolean(current.email_verified),
       },
     });
   } catch (err) {

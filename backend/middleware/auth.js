@@ -22,7 +22,7 @@ function loadUserFromToken(token) {
   if (!Number.isInteger(userId) || userId <= 0) return null;
   const row = db
     .prepare(
-      'SELECT id, username, email, full_name, bio, avatar_url, created_at FROM users WHERE id = ?'
+      'SELECT id, username, email, full_name, bio, avatar_url, email_verified, created_at FROM users WHERE id = ?'
     )
     .get(userId);
   return row ? formatUser(row) : null;

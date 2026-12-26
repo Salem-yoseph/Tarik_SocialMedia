@@ -19,6 +19,11 @@ function initializeSchema() {
       full_name TEXT NOT NULL,
       bio TEXT NOT NULL DEFAULT '',
       avatar_url TEXT NOT NULL DEFAULT '',
+      email_verified INTEGER NOT NULL DEFAULT 0,
+      verification_token TEXT,
+      verification_token_expires TEXT,
+      reset_token TEXT,
+      reset_token_expires TEXT,
       created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
     );
 
@@ -67,6 +72,21 @@ function initializeSchema() {
     CREATE INDEX IF NOT EXISTS idx_likes_post_id ON likes(post_id);
     CREATE INDEX IF NOT EXISTS idx_follows_following_id ON follows(following_id);
   `);
+
+  // Safe migrations for existing databases created prior to auth email verification/reset columns
+  const userCols = new Set(db.prepare('PRAGMA table_info(users)').all().map((c) => c.name));
+  const missingCols = [
+    ['email_verified', 'INTEGER NOT NULL DEFAULT 0'],
+    ['verification_token', 'TEXT'],
+    ['verification_token_expires', 'TEXT'],
+    ['reset_token', 'TEXT'],
+    ['reset_token_expires', 'TEXT'],
+  ];
+  for (const [col, def] of missingCols) {
+    if (!userCols.has(col)) {
+      db.exec(`ALTER TABLE users ADD COLUMN ${col} ${def}`);
+    }
+  }
 }
 
 function minutesAgoIso(minutes) {
@@ -82,8 +102,8 @@ function seedIfEmpty() {
   const demoPasswordHash = bcrypt.hashSync('Password123!', 10);
 
   const insertUser = db.prepare(`
-    INSERT INTO users (username, email, password_hash, full_name, bio, avatar_url, created_at)
-    VALUES (@username, @email, @password_hash, @full_name, @bio, @avatar_url, @created_at)
+    INSERT INTO users (username, email, password_hash, full_name, bio, avatar_url, email_verified, created_at)
+    VALUES (@username, @email, @password_hash, @full_name, @bio, @avatar_url, @email_verified, @created_at)
   `);
 
   const insertPost = db.prepare(`
@@ -114,6 +134,7 @@ function seedIfEmpty() {
       full_name: 'Selam Bekele',
       bio: 'Ethiopian historian exploring Aksumite inscriptions and ancient trade routes.',
       avatar_url: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=80',
+      email_verified: 1,
       created_at: minutesAgoIso(60 * 24 * 18),
     }).lastInsertRowid;
 
@@ -124,6 +145,7 @@ function seedIfEmpty() {
       full_name: 'Dawit Tadesse',
       bio: 'Architectural photographer documenting Lalibela, Gondar, and Harar Jugol.',
       avatar_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80',
+      email_verified: 1,
       created_at: minutesAgoIso(60 * 24 * 14),
     }).lastInsertRowid;
 
@@ -134,6 +156,7 @@ function seedIfEmpty() {
       full_name: 'Meron Alemu',
       bio: 'Cultural storyteller sharing coffee ceremony traditions, music, and heritage.',
       avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80',
+      email_verified: 1,
       created_at: minutesAgoIso(60 * 24 * 10),
     }).lastInsertRowid;
 
@@ -144,11 +167,11 @@ function seedIfEmpty() {
     insertFollow.run(meronId, selamId, minutesAgoIso(60 * 24 * 6));
     insertFollow.run(meronId, dawitId, minutesAgoIso(60 * 24 * 5));
 
-    // Seed 6 authentic Ethiopian heritage & history posts with verified HTTP 200 Unsplash URLs
+    // Seed 6 authentic Ethiopian heritage & history posts with verified HTTP 200 URLs
     const post1 = insertPost.run({
       user_id: selamId,
       content: 'The Obelisks of Aksum stand as soaring monuments carved from single blocks of granite more than 1,700 years ago. Their false-door motifs and carved multistory windows preserve the architectural brilliance of the ancient Aksumite Kingdom and its Red Sea trade links.',
-      image_url: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Rome_Stele.jpg',
       created_at: minutesAgoIso(45),
       updated_at: minutesAgoIso(45),
     }).lastInsertRowid;
@@ -156,7 +179,7 @@ function seedIfEmpty() {
     const post2 = insertPost.run({
       user_id: dawitId,
       content: 'Standing beside the Rock-Hewn Churches of Lalibela at sunrise is unforgettable. Hewn straight downward from living volcanic tuff in the 12th and 13th centuries, connected by narrow trenches and sunlit courtyards, they remain living sanctuaries of devotion and engineering.',
-      image_url: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Bet_Giyorgis_church_Lalibela_01.jpg',
       created_at: minutesAgoIso(130),
       updated_at: minutesAgoIso(130),
     }).lastInsertRowid;
@@ -172,7 +195,7 @@ function seedIfEmpty() {
     const post4 = insertPost.run({
       user_id: dawitId,
       content: 'Inside Fasil Ghebbi in Gondar, basalt stone castles, arched bridges, and royal pavilions rise from the highlands. Founded in the 17th century by Emperor Fasilides, the Royal Enclosure blends Ethiopian, Nubian, and international masonry into a remarkable capital.',
-      image_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Fasilides_Palace_01.jpg',
       created_at: minutesAgoIso(60 * 12),
       updated_at: minutesAgoIso(60 * 12),
     }).lastInsertRowid;
@@ -180,7 +203,7 @@ function seedIfEmpty() {
     const post5 = insertPost.run({
       user_id: selamId,
       content: 'Walking along the fortified walls of Harar Jugol feels like stepping through centuries of living heritage. Built in the 16th century with five historic gates, its winding ochre alleys shelter centuries-old mosques, vibrant markets, and celebrated Harari basketwork.',
-      image_url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/City_Gate%2C_Harar_Jugol_%2814464345823%29.jpg',
       created_at: minutesAgoIso(60 * 24),
       updated_at: minutesAgoIso(60 * 24),
     }).lastInsertRowid;
@@ -188,7 +211,7 @@ function seedIfEmpty() {
     const post6 = insertPost.run({
       user_id: meronId,
       content: 'Above the clouds in the Simien Mountains, dramatic escarpments overlook valleys carved over millions of years. Home to the gelada, walia ibex, and Ethiopian wolf, these highlands have shaped songs, folklore, and mountain resilience for generations.',
-      image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Simien_Mountains_National_Park_13.jpg',
       created_at: minutesAgoIso(60 * 36),
       updated_at: minutesAgoIso(60 * 36),
     }).lastInsertRowid;

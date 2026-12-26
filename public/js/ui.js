@@ -13,6 +13,9 @@
     confirmCallback: null,
     editingPostId: null,
     editingRemoveImage: false,
+    resetToken: '',
+    bannerDismissed: false,
+    statusBannerOverride: null,
   };
 
   /* -------------------- Escaping & Formatting -------------------- */
@@ -263,6 +266,9 @@
               <input class="input" id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
               <span class="error-msg">Please enter your password.</span>
             </div>
+            <div class="auth-link-row">
+              <button type="button" class="text-link-btn" id="open-forgot-btn">Forgot password?</button>
+            </div>
             <div id="login-error" class="inline-error hidden" role="alert"></div>
             <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">Sign In</button>
 
@@ -301,6 +307,45 @@
             </div>
             <div id="register-error" class="inline-error hidden" role="alert"></div>
             <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">Create Account</button>
+          </form>
+
+          <form id="forgot-form" class="hidden" novalidate>
+            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-secondary);">
+              Enter your account email address and we will send you a link to reset your password.
+            </p>
+            <div class="field">
+              <label for="forgot-email">Email address</label>
+              <input class="input" id="forgot-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              <span class="error-msg">Enter a valid email address.</span>
+            </div>
+            <div id="forgot-error" class="inline-error hidden" role="alert"></div>
+            <div id="forgot-success" class="inline-success hidden" role="status"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">Send Reset Link</button>
+            <div class="auth-link-row" style="justify-content:center; margin-top:12px; margin-bottom:0;">
+              <button type="button" class="text-link-btn" data-auth-mode="login">&larr; Back to Sign In</button>
+            </div>
+          </form>
+
+          <form id="reset-form" class="hidden" novalidate>
+            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-secondary);">
+              Choose a new password for your Tarik account.
+            </p>
+            <div class="field">
+              <label for="reset-password">New password</label>
+              <span class="hint">At least 6 characters.</span>
+              <input class="input" id="reset-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Create a new password">
+              <span class="error-msg">Password must be at least 6 characters long.</span>
+            </div>
+            <div class="field">
+              <label for="reset-password-confirm">Confirm new password</label>
+              <input class="input" id="reset-password-confirm" name="confirmPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter your new password">
+              <span class="error-msg">Please confirm your new password.</span>
+            </div>
+            <div id="reset-error" class="inline-error hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">Update Password</button>
+            <div class="auth-link-row" style="justify-content:center; margin-top:12px; margin-bottom:0;">
+              <button type="button" class="text-link-btn" data-auth-mode="login">&larr; Back to Sign In</button>
+            </div>
           </form>
         </div>
       </dialog>
@@ -389,6 +434,11 @@
       btn.addEventListener('click', () => switchAuthMode(btn.dataset.authMode));
     });
 
+    document.getElementById('open-forgot-btn').addEventListener('click', () => {
+      switchAuthMode('forgot');
+      setTimeout(() => document.getElementById('forgot-email')?.focus(), 20);
+    });
+
     // Demo login buttons
     document.querySelectorAll('[data-demo-login]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -436,10 +486,12 @@
         });
         TarikAPI.setToken(data.token);
         state.currentUser = data.user;
+        state.bannerDismissed = false;
+        state.statusBannerOverride = null;
         updateShellAuthUI();
         document.getElementById('auth-dialog').close();
         form.reset();
-        showToast(`Welcome to Tarik, ${data.user.fullName}!`, 'success');
+        showToast(data.message || `Welcome to Tarik, ${data.user.fullName}!`, 'success', 4800);
         if (typeof state.onAuthChange === 'function') state.onAuthChange(data.user);
       } catch (err) {
         errBox.textContent = err.message || 'Registration failed.';
@@ -447,6 +499,75 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Create Account';
+      }
+    });
+
+    // Forgot password form submit
+    document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const errBox = document.getElementById('forgot-error');
+      const okBox = document.getElementById('forgot-success');
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const data = await TarikAPI.forgotPassword(document.getElementById('forgot-email').value.trim());
+        okBox.textContent = data.message || 'If an account with that email exists, a reset link has been sent.';
+        okBox.classList.remove('hidden');
+        form.reset();
+      } catch (err) {
+        errBox.textContent = err.message || 'Could not process password reset request.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+      }
+    });
+
+    // Reset password form submit
+    document.getElementById('reset-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const errBox = document.getElementById('reset-error');
+      errBox.classList.add('hidden');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const password = document.getElementById('reset-password').value;
+      const confirmPassword = document.getElementById('reset-password-confirm').value;
+      if (password !== confirmPassword) {
+        errBox.textContent = 'Passwords do not match.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Updating...';
+      try {
+        const data = await TarikAPI.resetPassword({ token: state.resetToken, password });
+        state.resetToken = '';
+        form.reset();
+        switchAuthMode('login');
+        setStatusBanner({
+          type: 'success',
+          title: 'Password updated',
+          message: data.message || 'Your password has been reset. You can now sign in.',
+        });
+        showToast('Password updated! You can now sign in.', 'success');
+      } catch (err) {
+        errBox.textContent = err.message || 'Could not reset password.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Password';
       }
     });
 
@@ -518,13 +639,23 @@
   }
 
   function switchAuthMode(mode) {
-    const isLogin = mode === 'login';
+    const validModes = new Set(['login', 'register', 'forgot', 'reset']);
+    const targetMode = validModes.has(mode) ? mode : 'login';
+    const isLogin = targetMode === 'login';
+    const isRegister = targetMode === 'register';
+    const authTabs = document.querySelector('#auth-dialog .auth-tabs');
+    if (authTabs) {
+      authTabs.classList.toggle('hidden', !isLogin && !isRegister);
+    }
     document.getElementById('tab-login').setAttribute('aria-selected', String(isLogin));
-    document.getElementById('tab-register').setAttribute('aria-selected', String(!isLogin));
-    document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-    document.getElementById('register-form').classList.toggle('hidden', isLogin);
-    document.getElementById('login-error').classList.add('hidden');
-    document.getElementById('register-error').classList.add('hidden');
+    document.getElementById('tab-register').setAttribute('aria-selected', String(isRegister));
+    document.getElementById('login-form').classList.toggle('hidden', targetMode !== 'login');
+    document.getElementById('register-form').classList.toggle('hidden', targetMode !== 'register');
+    document.getElementById('forgot-form').classList.toggle('hidden', targetMode !== 'forgot');
+    document.getElementById('reset-form').classList.toggle('hidden', targetMode !== 'reset');
+    ['login-error', 'register-error', 'forgot-error', 'forgot-success', 'reset-error'].forEach((id) => {
+      document.getElementById(id)?.classList.add('hidden');
+    });
   }
 
   function openAuthDialog(mode = 'login') {
@@ -533,8 +664,13 @@
     const dialog = document.getElementById('auth-dialog');
     if (!dialog.open) dialog.showModal();
     setTimeout(() => {
-      const firstInput = document.getElementById(mode === 'login' ? 'login-identifier' : 'reg-fullname');
-      firstInput?.focus();
+      const focusMap = {
+        login: 'login-identifier',
+        register: 'reg-fullname',
+        forgot: 'forgot-email',
+        reset: 'reset-password',
+      };
+      document.getElementById(focusMap[mode] || 'login-identifier')?.focus();
     }, 30);
   }
 
@@ -549,6 +685,8 @@
       const data = await TarikAPI.login({ identifier, password });
       TarikAPI.setToken(data.token);
       state.currentUser = data.user;
+      state.statusBannerOverride = null;
+      state.bannerDismissed = false;
       updateShellAuthUI();
       document.getElementById('auth-dialog').close();
       form.reset();
@@ -566,6 +704,8 @@
   function signOut() {
     TarikAPI.setToken('');
     state.currentUser = null;
+    state.statusBannerOverride = null;
+    state.bannerDismissed = false;
     updateShellAuthUI();
     showToast('Signed out.', 'info');
     if (typeof state.onAuthChange === 'function') state.onAuthChange(null);
@@ -632,6 +772,127 @@
     document.getElementById('lightbox-dialog').showModal();
   }
 
+  function ensureStatusBannerEl() {
+    let banner = document.getElementById('status-banner');
+    if (!banner) {
+      const mainCol = document.querySelector('.main-col');
+      const header = mainCol?.querySelector('.sticky-header');
+      if (!mainCol || !header) return null;
+      banner = document.createElement('section');
+      banner.id = 'status-banner';
+      banner.className = 'status-banner hidden';
+      banner.setAttribute('aria-live', 'polite');
+      header.insertAdjacentElement('afterend', banner);
+    }
+    return banner;
+  }
+
+  function setStatusBanner(bannerConfig) {
+    state.statusBannerOverride = bannerConfig;
+    renderStatusBanner();
+  }
+
+  function renderStatusBanner() {
+    const banner = ensureStatusBannerEl();
+    if (!banner) return;
+
+    let config = state.statusBannerOverride;
+    if (!config && state.currentUser && state.currentUser.emailVerified === false && !state.bannerDismissed) {
+      config = {
+        type: 'warning',
+        title: 'Verify your email address',
+        message: `Please verify ${state.currentUser.email} via the link sent to your email (or logged in the server console in dev mode).`,
+        actionLabel: 'Resend link',
+        onAction: async (btn) => {
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          try {
+            const res = await TarikAPI.resendVerification();
+            showToast(res.message || 'Verification link sent.', 'success', 4500);
+          } catch (err) {
+            showToast(err.message || 'Could not resend verification link.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Resend link';
+          }
+        },
+        onDismiss: () => {
+          state.bannerDismissed = true;
+          renderStatusBanner();
+        },
+      };
+    }
+
+    if (!config) {
+      banner.className = 'status-banner hidden';
+      banner.innerHTML = '';
+      return;
+    }
+
+    banner.className = `status-banner ${config.type || 'info'}`;
+    banner.innerHTML = `
+      <div class="status-banner-content">
+        <p class="status-banner-title">${escapeHtml(config.title || '')}</p>
+        <p class="status-banner-desc">${escapeHtml(config.message || '')}</p>
+      </div>
+      <div class="status-banner-actions">
+        ${config.actionLabel ? `<button type="button" class="btn btn-secondary btn-sm" id="status-banner-action">${escapeHtml(config.actionLabel)}</button>` : ''}
+        <button type="button" class="icon-btn" id="status-banner-dismiss" aria-label="Dismiss message">&times;</button>
+      </div>
+    `;
+
+    if (config.actionLabel && typeof config.onAction === 'function') {
+      const actionBtn = document.getElementById('status-banner-action');
+      actionBtn?.addEventListener('click', () => config.onAction(actionBtn));
+    }
+    document.getElementById('status-banner-dismiss')?.addEventListener('click', () => {
+      if (typeof config.onDismiss === 'function') {
+        config.onDismiss();
+      } else {
+        setStatusBanner(null);
+      }
+    });
+  }
+
+  async function handleAuthUrlParams() {
+    const url = new URL(window.location.href);
+    const verifyToken = url.searchParams.get('verifyToken');
+    const resetToken = url.searchParams.get('resetToken');
+
+    if (!verifyToken && !resetToken) return;
+
+    url.searchParams.delete('verifyToken');
+    url.searchParams.delete('resetToken');
+    window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+
+    if (verifyToken) {
+      try {
+        const data = await TarikAPI.verifyEmail(verifyToken);
+        if (state.currentUser && data.user && state.currentUser.id === data.user.id) {
+          state.currentUser.emailVerified = true;
+        }
+        setStatusBanner({
+          type: 'success',
+          title: 'Email verified',
+          message: data.message || 'Your email address has been verified.',
+        });
+        showToast('Email verified successfully!', 'success');
+      } catch (err) {
+        setStatusBanner({
+          type: 'error',
+          title: 'Verification failed',
+          message: err.message || 'This verification link is invalid or has expired.',
+        });
+        showToast(err.message || 'Email verification failed.', 'error');
+      }
+    }
+
+    if (resetToken) {
+      state.resetToken = resetToken;
+      openAuthDialog('reset');
+    }
+  }
+
   /* -------------------- Auth Initialization & Shell UI -------------------- */
 
   async function initAuth() {
@@ -641,6 +902,7 @@
       state.currentUser = null;
       state.authReady = true;
       updateShellAuthUI();
+      await handleAuthUrlParams();
       return null;
     }
     try {
@@ -652,6 +914,7 @@
     }
     state.authReady = true;
     updateShellAuthUI();
+    await handleAuthUrlParams();
     return state.currentUser;
   }
 
@@ -705,6 +968,8 @@
     if (demoBox) {
       demoBox.classList.toggle('hidden', Boolean(user));
     }
+
+    renderStatusBanner();
   }
 
   /* -------------------- Reusable Component Renderers -------------------- */

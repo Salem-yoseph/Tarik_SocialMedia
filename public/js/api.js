@@ -82,6 +82,10 @@
     register: (payload) => request('/api/auth/register', { method: 'POST', body: payload }),
     login: (payload) => request('/api/auth/login', { method: 'POST', body: payload }),
     me: () => request('/api/auth/me'),
+    verifyEmail: (token) => request(`/api/auth/verify-email?token=${encodeURIComponent(token)}`),
+    resendVerification: () => request('/api/auth/resend-verification', { method: 'POST' }),
+    forgotPassword: (email) => request('/api/auth/forgot-password', { method: 'POST', body: { email } }),
+    resetPassword: (payload) => request('/api/auth/reset-password', { method: 'POST', body: payload }),
     // Posts
     getPosts: (params = {}) => {
       const qs = new URLSearchParams();

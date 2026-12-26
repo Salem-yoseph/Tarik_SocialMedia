@@ -45,6 +45,7 @@ function formatUser(row) {
     fullName: row.full_name,
     bio: row.bio || '',
     avatarUrl: row.avatar_url || '',
+    emailVerified: Boolean(row.email_verified),
     createdAt: row.created_at,
   };
 }

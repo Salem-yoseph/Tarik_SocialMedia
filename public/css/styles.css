@@ -721,6 +721,92 @@ button:disabled {
   gap: 8px;
 }
 
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.status-banner.success {
+  background: var(--success-soft);
+  border-color: var(--primary-border);
+  color: #0b4a2e;
+}
+
+.status-banner.warning {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: #6b4e06;
+}
+
+.status-banner.error {
+  background: var(--danger-soft);
+  border-color: #fecaca;
+  color: var(--danger);
+}
+
+.status-banner-content {
+  flex: 1;
+  min-width: 200px;
+}
+
+.status-banner-title {
+  font-weight: 650;
+  margin: 0 0 2px;
+}
+
+.status-banner-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.92;
+}
+
+.status-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.auth-link-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6px 0 10px;
+}
+
+.text-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.text-link-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-success {
+  margin: 8px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--success-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--success);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
 /* ==========================================================================
    Posts & Comments
    ========================================================================== */
