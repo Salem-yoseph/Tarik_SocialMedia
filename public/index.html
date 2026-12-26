@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulse — Social Feed</title>
-  <meta name="description" content="A modern full-stack social media platform for sharing stories, photos, and conversations.">
+  <title>Tarik — Share Ethiopia's History &amp; Stories</title>
+  <meta name="description" content="Tarik (ታሪክ) — Share Ethiopia's History &amp; Stories. A heritage social media platform celebrating Ethiopian history, culture, and memories.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,11 +14,14 @@
   <div class="app-shell">
     <!-- Left Sidebar -->
     <aside class="sidebar" aria-label="Primary navigation">
-      <a href="/" class="brand">
+      <a href="/" class="brand" aria-label="Tarik — Share Ethiopia's History and Stories">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 14.9 8.6 22 9.3 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.3 9.1 8.6 12 2"/></svg>
         </span>
-        <span class="brand-text">Pulse</span>
+        <span class="brand-text">
+          <span>Tarik</span>
+          <span class="brand-amharic">ታሪክ &middot; History</span>
+        </span>
       </a>
 
       <nav class="nav-list">
@@ -50,11 +53,14 @@
         <div class="header-top">
           <a href="/" class="mobile-brand">
             <span class="brand-mark" style="width:28px;height:28px;" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 14.9 8.6 22 9.3 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.3 9.1 8.6 12 2"/></svg>
             </span>
-            <span>Pulse</span>
+            <span>Tarik</span>
           </a>
-          <h1 class="page-title">Home Feed</h1>
+          <div>
+            <h1 class="page-title">Tarik Feed</h1>
+            <p class="brand-tagline">Share Ethiopia's History &amp; Stories</p>
+          </div>
         </div>
         <div class="tabs" role="tablist" aria-label="Feed view">
           <button type="button" class="tab-btn" role="tab" aria-selected="true" data-feed-tab="explore">Explore</button>
@@ -76,8 +82,8 @@
       <!-- Signed-out Callout -->
       <section id="auth-banner" class="card auth-banner">
         <div>
-          <h2>Join the conversation</h2>
-          <p>Share posts with photos, follow creators, like, and comment in real time.</p>
+          <h2>Share Ethiopia's History &amp; Stories</h2>
+          <p>Preserve cultural moments, historic landmarks, family memories, and traditions on Tarik.</p>
         </div>
         <div class="auth-banner-actions">
           <button type="button" class="btn btn-primary btn-sm" id="banner-signin-btn">Sign In</button>
@@ -92,7 +98,7 @@
             <div id="composer-avatar"></div>
             <div class="composer-body">
               <label for="post-content-input" class="sr-only">What's on your mind?</label>
-              <textarea id="post-content-input" class="composer-textarea" maxlength="1500" placeholder="Share a thought, update, or photo..."></textarea>
+              <textarea id="post-content-input" class="composer-textarea" maxlength="1500" placeholder="Share a story, landmark, or piece of Ethiopian heritage..."></textarea>
 
               <div id="composer-url-row" class="composer-url-row hidden">
                 <label for="post-image-url" class="sr-only">Image URL</label>
@@ -158,7 +164,7 @@
 
       <section class="rail-card demo-hint" id="rail-demo-card">
         <h2 class="rail-title" style="margin-bottom:6px;">Demo Accounts</h2>
-        Try <strong>@maya.lin</strong>, <strong>@daniel.okafor</strong>, or <strong>@elena.rossi</strong> with password <strong>Password123!</strong> — or create your own account.
+        Try <strong>@selam.tesfaye</strong>, <strong>@dawit.bekele</strong>, or <strong>@hana.girma</strong> with password <strong>Password123!</strong> — or create your own Tarik account.
       </section>
     </aside>
   </div>

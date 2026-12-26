@@ -68,7 +68,7 @@ app.use((err, _req, res, _next) => {
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`Pulse Social server running at http://localhost:${PORT}`);
+    console.log(`Tarik server running at http://localhost:${PORT}`);
   });
 }
 

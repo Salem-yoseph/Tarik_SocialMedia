@@ -1,6 +1,6 @@
-# Pulse — Full-Stack Social Media Platform
+# Tarik (ታሪክ) — Share Ethiopia's History & Stories
 
-A complete, production-style full-stack social media web application built with **HTML, CSS, vanilla JavaScript** on the frontend and **Node.js, Express.js, and SQLite** on the backend. Every feature works end-to-end with real persistence, JWT authentication, ownership checks, image uploads, and responsive UI states.
+A complete, production-style Ethiopian heritage & history social media platform built with **HTML, CSS, vanilla JavaScript** on the frontend and **Node.js, Express.js, and SQLite** on the backend. Every feature works end-to-end with real persistence, JWT authentication, ownership checks, image uploads, and responsive UI states.
 
 ## Features
 
@@ -77,7 +77,7 @@ CodeAlpha_SocialMedia/
 - `likes`: `user_id`, `post_id`, `created_at` (composite PK)
 - `follows`: `follower_id`, `following_id`, `created_at` (composite PK, `CHECK (follower_id != following_id)`)
 
-On first run against an empty database, the app automatically seeds **3 demo users** and **6 sample posts** with working photography, comments, likes, and follows.
+On first run against an empty database, the app automatically seeds **3 demo users** and **6 sample heritage posts** with working photography, comments, likes, and follows.
 
 ### Demo Accounts
 
@@ -85,9 +85,9 @@ All seeded demo accounts use the password **`Password123!`**:
 
 | Name | Username | Email |
 | --- | --- | --- |
-| Maya Lin | `maya.lin` | `maya@pulse.dev` |
-| Daniel Okafor | `daniel.okafor` | `daniel@pulse.dev` |
-| Elena Rossi | `elena.rossi` | `elena@pulse.dev` |
+| Selam Tesfaye | `selam.tesfaye` | `selam@tarik.et` |
+| Dawit Bekele | `dawit.bekele` | `dawit@tarik.et` |
+| Hana Girma | `hana.girma` | `hana@tarik.et` |
 
 ## Setup & Running Locally
 

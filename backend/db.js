@@ -107,146 +107,146 @@ function seedIfEmpty() {
   `);
 
   const seedTransaction = db.transaction(() => {
-    const mayaId = insertUser.run({
-      username: 'maya.lin',
-      email: 'maya@pulse.dev',
+    const selamId = insertUser.run({
+      username: 'selam.tesfaye',
+      email: 'selam@tarik.et',
       password_hash: demoPasswordHash,
-      full_name: 'Maya Lin',
-      bio: 'Landscape photographer & coffee nerd. Chasing morning fog and good espresso around the Pacific Northwest.',
-      avatar_url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80',
+      full_name: 'Selam Tesfaye',
+      bio: 'Ethiopian historian & archivist documenting Aksumite monuments, oral traditions, and highland landscapes.',
+      avatar_url: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=80',
       created_at: minutesAgoIso(60 * 24 * 18),
     }).lastInsertRowid;
 
-    const danielId = insertUser.run({
-      username: 'daniel.okafor',
-      email: 'daniel@pulse.dev',
+    const dawitId = insertUser.run({
+      username: 'dawit.bekele',
+      email: 'dawit@tarik.et',
       password_hash: demoPasswordHash,
-      full_name: 'Daniel Okafor',
-      bio: 'Full-stack engineer building tiny fast web apps. Writing about SQLite, UI craft, and late-night coding playlists.',
+      full_name: 'Dawit Bekele',
+      bio: 'Cultural photographer & storyteller exploring rock-hewn churches, traditional coffee ceremonies, and ancient trade routes.',
       avatar_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80',
       created_at: minutesAgoIso(60 * 24 * 14),
     }).lastInsertRowid;
 
-    const elenaId = insertUser.run({
-      username: 'elena.rossi',
-      email: 'elena@pulse.dev',
+    const hanaId = insertUser.run({
+      username: 'hana.girma',
+      email: 'hana@tarik.et',
       password_hash: demoPasswordHash,
-      full_name: 'Elena Rossi',
-      bio: 'Food stylist & weekend runner. Sharing seasonal bowls, coastal hikes, and simple Mediterranean recipes.',
+      full_name: 'Hana Girma',
+      bio: 'Heritage writer & culinary researcher preserving family recipes, Ge’ez proverbs, and stories from Addis Ababa to Harar.',
       avatar_url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80',
       created_at: minutesAgoIso(60 * 24 * 10),
     }).lastInsertRowid;
 
     // Seed social graph
-    insertFollow.run(mayaId, danielId, minutesAgoIso(60 * 24 * 9));
-    insertFollow.run(mayaId, elenaId, minutesAgoIso(60 * 24 * 8));
-    insertFollow.run(danielId, mayaId, minutesAgoIso(60 * 24 * 7));
-    insertFollow.run(elenaId, mayaId, minutesAgoIso(60 * 24 * 6));
-    insertFollow.run(elenaId, danielId, minutesAgoIso(60 * 24 * 5));
+    insertFollow.run(selamId, dawitId, minutesAgoIso(60 * 24 * 9));
+    insertFollow.run(selamId, hanaId, minutesAgoIso(60 * 24 * 8));
+    insertFollow.run(dawitId, selamId, minutesAgoIso(60 * 24 * 7));
+    insertFollow.run(hanaId, selamId, minutesAgoIso(60 * 24 * 6));
+    insertFollow.run(hanaId, dawitId, minutesAgoIso(60 * 24 * 5));
 
-    // Seed 6 realistic posts with verified HTTP 200 Unsplash URLs
+    // Seed 6 realistic Ethiopian heritage & history posts with verified HTTP 200 Unsplash URLs
     const post1 = insertPost.run({
-      user_id: mayaId,
-      content: 'Caught the valley right as the mist lifted at sunrise. Worth every minute of the 4:30 AM alarm and cold fingers.',
+      user_id: selamId,
+      content: 'Mist rising across the highlands at dawn reminds me why travelers for centuries called Ethiopia the roof of Africa. Every valley along the historic northern route holds generations of living memory.',
       image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80',
       created_at: minutesAgoIso(45),
       updated_at: minutesAgoIso(45),
     }).lastInsertRowid;
 
     const post2 = insertPost.run({
-      user_id: danielId,
-      content: 'Morning flat white before refactoring the query layer. Funny how switching SQLite to WAL mode + proper indexes shaved 80ms off every feed load.',
+      user_id: dawitId,
+      content: 'A buna ceremony is never just coffee — it is how elders pass down history, settle disagreements, and welcome neighbors through abol, tona, and baraka. What is your favorite family coffee memory?',
       image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80',
       created_at: minutesAgoIso(130),
       updated_at: minutesAgoIso(130),
     }).lastInsertRowid;
 
     const post3 = insertPost.run({
-      user_id: elenaId,
-      content: 'Made this roasted veggie & tahini harvest bowl in 20 minutes flat. Crispy chickpeas + lemon herb dressing make all the difference.',
-      image_url: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=80',
+      user_id: hanaId,
+      content: 'Reflecting on the timeless artistry of highland stonework and woven cotton shawls. Preserving local craftsmanship means keeping the stories of the makers alive for the next generation.',
+      image_url: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=900&q=80',
       created_at: minutesAgoIso(290),
       updated_at: minutesAgoIso(290),
     }).lastInsertRowid;
 
     const post4 = insertPost.run({
-      user_id: danielId,
-      content: 'Shipping zero-framework vanilla JS feels weirdly refreshing in 2026. Fast page loads, semantic HTML, native <dialog>, and no bundler headaches.',
-      image_url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&q=80',
+      user_id: dawitId,
+      content: 'Long journeys across historic caravan trails — from the ancient walls of Harar Jugol to the obelisks of Aksum — show how deeply connected Ethiopia has always been to the wider world.',
+      image_url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=80',
       created_at: minutesAgoIso(60 * 12),
       updated_at: minutesAgoIso(60 * 12),
     }).lastInsertRowid;
 
     const post5 = insertPost.run({
-      user_id: elenaId,
-      content: 'Golden hour by the water after a slow 6km run. Honestly the best reset button after a packed week.',
-      image_url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80',
+      user_id: hanaId,
+      content: 'Golden hour over the Rift Valley horizon. So many ancient lakes, languages, and musical traditions meet along this stretch of land.',
+      image_url: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900&q=80',
       created_at: minutesAgoIso(60 * 24),
       updated_at: minutesAgoIso(60 * 24),
     }).lastInsertRowid;
 
     const post6 = insertPost.run({
-      user_id: mayaId,
-      content: 'Quick reminder: you do not need a new lens or a big trip to shoot something honest. Some of my favorite frames were taken five minutes from home.',
+      user_id: selamId,
+      content: 'History lives in the voices of grandparents, old photographs tucked inside family books, and handwritten letters. Share one story from your hometown or heritage on Tarik today.',
       image_url: null,
       created_at: minutesAgoIso(60 * 36),
       updated_at: minutesAgoIso(60 * 36),
     }).lastInsertRowid;
 
     // Seed likes
-    insertLike.run(danielId, post1, minutesAgoIso(40));
-    insertLike.run(elenaId, post1, minutesAgoIso(32));
-    insertLike.run(mayaId, post2, minutesAgoIso(110));
-    insertLike.run(elenaId, post2, minutesAgoIso(95));
-    insertLike.run(mayaId, post3, minutesAgoIso(250));
-    insertLike.run(danielId, post3, minutesAgoIso(210));
-    insertLike.run(mayaId, post4, minutesAgoIso(60 * 10));
-    insertLike.run(elenaId, post4, minutesAgoIso(60 * 9));
-    insertLike.run(mayaId, post5, minutesAgoIso(60 * 20));
-    insertLike.run(danielId, post6, minutesAgoIso(60 * 30));
-    insertLike.run(elenaId, post6, minutesAgoIso(60 * 28));
+    insertLike.run(dawitId, post1, minutesAgoIso(40));
+    insertLike.run(hanaId, post1, minutesAgoIso(32));
+    insertLike.run(selamId, post2, minutesAgoIso(110));
+    insertLike.run(hanaId, post2, minutesAgoIso(95));
+    insertLike.run(selamId, post3, minutesAgoIso(250));
+    insertLike.run(dawitId, post3, minutesAgoIso(210));
+    insertLike.run(selamId, post4, minutesAgoIso(60 * 10));
+    insertLike.run(hanaId, post4, minutesAgoIso(60 * 9));
+    insertLike.run(selamId, post5, minutesAgoIso(60 * 20));
+    insertLike.run(dawitId, post6, minutesAgoIso(60 * 30));
+    insertLike.run(hanaId, post6, minutesAgoIso(60 * 28));
 
     // Seed comments
     insertComment.run({
       post_id: post1,
-      user_id: danielId,
-      content: 'The mirror reflection on the lake is unreal. What focal length did you shoot this at?',
+      user_id: dawitId,
+      content: 'That morning mist really captures the northern highlands. What a timeless frame!',
       created_at: minutesAgoIso(35),
     });
     insertComment.run({
       post_id: post1,
-      user_id: mayaId,
-      content: 'Shot on a 24mm at f/8! Glad you like it.',
+      user_id: selamId,
+      content: 'Thank you, Dawit! The quiet before sunrise is always my favorite moment to write.',
       created_at: minutesAgoIso(28),
     });
     insertComment.run({
       post_id: post2,
-      user_id: elenaId,
-      content: 'WAL mode really is magic for small full-stack apps. Also that latte art is solid.',
+      user_id: hanaId,
+      content: 'Every Sunday at my grandmother’s house starts with freshly roasted buna and popcorn.',
       created_at: minutesAgoIso(90),
     });
     insertComment.run({
       post_id: post3,
-      user_id: mayaId,
-      content: 'Need the dressing ratio! Making this for lunch tomorrow.',
+      user_id: selamId,
+      content: 'Well said — documenting the artisans alongside their work is just as important as the artifacts.',
       created_at: minutesAgoIso(220),
     });
     insertComment.run({
       post_id: post4,
-      user_id: elenaId,
-      content: 'Agree completely. Simple stacks are so much easier to maintain and debug.',
+      user_id: hanaId,
+      content: 'Harar Jugol’s alleyway stories could fill a whole library. Would love to read more about that trip!',
       created_at: minutesAgoIso(60 * 8),
     });
     insertComment.run({
       post_id: post5,
-      user_id: danielId,
-      content: 'Those sky colors are incredible!',
+      user_id: dawitId,
+      content: 'The colors across the Rift Valley right before dusk are unforgettable.',
       created_at: minutesAgoIso(60 * 19),
     });
   });
 
   seedTransaction();
-  console.log('[DB] Seeded 3 demo users, 6 posts, comments, likes, and follows.');
+  console.log('[DB] Seeded 3 demo users, 6 heritage posts, comments, likes, and follows.');
 }
 
 initializeSchema();

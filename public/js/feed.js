@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pulse Social — Feed Page Logic (index.html)
+   Tarik (ታሪክ) — Feed Page Logic (index.html)
    ========================================================================== */
 
 (() => {
@@ -14,7 +14,7 @@
   let previewObjectUrl = null;
 
   function renderComposerState() {
-    const user = PulseUI.state.currentUser;
+    const user = TarikUI.state.currentUser;
     const composerCard = document.getElementById('composer-card');
     const authBanner = document.getElementById('auth-banner');
     const avatarEl = document.getElementById('composer-avatar');
@@ -22,7 +22,7 @@
     if (user) {
       authBanner.classList.add('hidden');
       composerCard.classList.remove('hidden');
-      avatarEl.innerHTML = PulseUI.renderAvatar(user);
+      avatarEl.innerHTML = TarikUI.renderAvatar(user);
     } else {
       composerCard.classList.add('hidden');
       authBanner.classList.remove('hidden');
@@ -68,7 +68,7 @@
       loadMoreWrap.classList.add('hidden');
     }
 
-    if (activeFeed === 'following' && !PulseUI.state.currentUser) {
+    if (activeFeed === 'following' && !TarikUI.state.currentUser) {
       feedList.innerHTML = `
         <div class="empty-state">
           <div class="empty-state-icon" aria-hidden="true">
@@ -82,21 +82,21 @@
           </div>
         </div>
       `;
-      document.getElementById('empty-signin-btn')?.addEventListener('click', () => PulseUI.openAuthDialog('login'));
+      document.getElementById('empty-signin-btn')?.addEventListener('click', () => TarikUI.openAuthDialog('login'));
       document.getElementById('empty-explore-btn')?.addEventListener('click', () => setActiveFeed('explore'));
       return;
     }
 
     isLoading = true;
     if (reset) {
-      feedList.innerHTML = PulseUI.renderSkeletonPosts(3);
+      feedList.innerHTML = TarikUI.renderSkeletonPosts(3);
     } else {
       loadMoreBtn.disabled = true;
       loadMoreBtn.textContent = 'Loading...';
     }
 
     try {
-      const data = await PulseAPI.getPosts({
+      const data = await TarikAPI.getPosts({
         feed: activeFeed,
         limit: PAGE_SIZE,
         offset: reset ? 0 : nextOffset,
@@ -114,7 +114,7 @@
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
               </div>
               <h3>Your Following feed is quiet</h3>
-              <p>Follow a few people from Explore to see their posts right here.</p>
+              <p>Follow storytellers and historians from Explore to see their posts right here.</p>
               <button type="button" class="btn btn-primary" id="empty-go-explore">Explore Posts</button>
             </div>
           `;
@@ -123,7 +123,7 @@
           feedList.innerHTML = `
             <div class="empty-state">
               <h3>No posts yet</h3>
-              <p>Be the first to share a thought or photo with the community!</p>
+              <p>Be the first to share a piece of Ethiopian history or heritage on Tarik!</p>
             </div>
           `;
         }
@@ -133,9 +133,9 @@
 
       data.posts.forEach((post) => {
         postsMap.set(post.id, post);
-        feedList.insertAdjacentHTML('beforeend', PulseUI.renderPostCard(post));
+        feedList.insertAdjacentHTML('beforeend', TarikUI.renderPostCard(post));
       });
-      PulseUI.bindPostCardEvents(feedList, postsMap);
+      TarikUI.bindPostCardEvents(feedList, postsMap);
 
       hasMore = Boolean(data.hasMore);
       nextOffset = data.nextOffset ?? nextOffset + data.posts.length;
@@ -145,13 +145,13 @@
         feedList.innerHTML = `
           <div class="empty-state">
             <h3>Could not load posts</h3>
-            <p>${PulseUI.escapeHtml(err.message)}</p>
+            <p>${TarikUI.escapeHtml(err.message)}</p>
             <button type="button" class="btn btn-secondary" id="retry-feed-btn">Try Again</button>
           </div>
         `;
         document.getElementById('retry-feed-btn')?.addEventListener('click', () => loadFeed(true));
       } else {
-        PulseUI.showToast(err.message || 'Could not load more posts.', 'error');
+        TarikUI.showToast(err.message || 'Could not load more posts.', 'error');
       }
     } finally {
       isLoading = false;
@@ -222,7 +222,7 @@
         selectedImageFile = null;
         fileInput.value = '';
       }
-      const valid = PulseUI.safeUrl(val);
+      const valid = TarikUI.safeUrl(val);
       if (valid) {
         previewImg.src = valid;
         preview.classList.remove('hidden');
@@ -236,8 +236,8 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       errBox.classList.add('hidden');
-      if (!PulseUI.state.currentUser) {
-        PulseUI.openAuthDialog('login');
+      if (!TarikUI.state.currentUser) {
+        TarikUI.openAuthDialog('login');
         return;
       }
       const content = textarea.value.trim();
@@ -265,7 +265,7 @@
         } else if (imageUrl) {
           fd.append('imageUrl', imageUrl);
         }
-        const data = await PulseAPI.createPost(fd);
+        const data = await TarikAPI.createPost(fd);
         form.reset();
         clearSelectedImage();
         urlRow.classList.add('hidden');
@@ -278,11 +278,11 @@
           const empty = feedList.querySelector('.empty-state');
           if (empty) empty.remove();
           postsMap.set(data.post.id, data.post);
-          feedList.insertAdjacentHTML('afterbegin', PulseUI.renderPostCard(data.post));
-          PulseUI.bindPostCardEvents(feedList, postsMap);
+          feedList.insertAdjacentHTML('afterbegin', TarikUI.renderPostCard(data.post));
+          TarikUI.bindPostCardEvents(feedList, postsMap);
           nextOffset += 1;
         }
-        PulseUI.showToast('Post published!', 'success');
+        TarikUI.showToast('Post published!', 'success');
       } catch (err) {
         errBox.textContent = err.message || 'Could not publish post.';
         errBox.classList.remove('hidden');
@@ -295,8 +295,8 @@
     // Focus composer CTA from sidebar/mobile nav
     document.querySelectorAll('[data-focus-composer]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (!PulseUI.state.currentUser) {
-          PulseUI.openAuthDialog('login');
+        if (!TarikUI.state.currentUser) {
+          TarikUI.openAuthDialog('login');
           return;
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -306,22 +306,22 @@
   }
 
   function setupCallbacks() {
-    PulseUI.state.onAuthChange = () => {
+    TarikUI.state.onAuthChange = () => {
       renderComposerState();
       loadFeed(true);
-      PulseUI.loadSuggestedUsers('suggested-users-list');
+      TarikUI.loadSuggestedUsers('suggested-users-list');
     };
 
-    PulseUI.state.onPostChange = (action, post) => {
+    TarikUI.state.onPostChange = (action, post) => {
       if (action === 'update' && post) {
         postsMap.set(post.id, post);
         const existingEl = document.getElementById(`post-${post.id}`);
         if (existingEl) {
           const temp = document.createElement('div');
-          temp.innerHTML = PulseUI.renderPostCard(post);
+          temp.innerHTML = TarikUI.renderPostCard(post);
           const nextEl = temp.firstElementChild;
           existingEl.replaceWith(nextEl);
-          PulseUI.bindPostCardEvents(nextEl.parentElement, postsMap);
+          TarikUI.bindPostCardEvents(nextEl.parentElement, postsMap);
         }
       } else if (action === 'delete' && post) {
         postsMap.delete(post.id);
@@ -330,7 +330,7 @@
       }
     };
 
-    PulseUI.state.onFollowChange = (userId, data) => {
+    TarikUI.state.onFollowChange = (userId, data) => {
       postsMap.forEach((p) => {
         if (p.userId === userId) {
           p.author.isFollowing = data.isFollowing;
@@ -358,22 +358,22 @@
     });
 
     // Auth banner buttons
-    document.getElementById('banner-signin-btn')?.addEventListener('click', () => PulseUI.openAuthDialog('login'));
-    document.getElementById('banner-register-btn')?.addEventListener('click', () => PulseUI.openAuthDialog('register'));
+    document.getElementById('banner-signin-btn')?.addEventListener('click', () => TarikUI.openAuthDialog('login'));
+    document.getElementById('banner-register-btn')?.addEventListener('click', () => TarikUI.openAuthDialog('register'));
 
     // Load more
     document.getElementById('load-more-btn').addEventListener('click', () => loadFeed(false));
 
     // Search (desktop + mobile)
-    PulseUI.setupSearch('search-input', 'search-results', 'search-clear-btn');
-    PulseUI.setupSearch('mobile-search-input', 'mobile-search-results', 'mobile-search-clear-btn');
+    TarikUI.setupSearch('search-input', 'search-results', 'search-clear-btn');
+    TarikUI.setupSearch('mobile-search-input', 'mobile-search-results', 'mobile-search-clear-btn');
 
-    await PulseUI.initAuth();
+    await TarikUI.initAuth();
     renderComposerState();
 
     const params = new URLSearchParams(window.location.search);
     const initialFeed = params.get('feed') === 'following' ? 'following' : 'explore';
     setActiveFeed(initialFeed);
-    PulseUI.loadSuggestedUsers('suggested-users-list');
+    TarikUI.loadSuggestedUsers('suggested-users-list');
   });
 })();

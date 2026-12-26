@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Pulse Social — API Client & Token Storage
+   Tarik (ታሪክ) — API Client & Token Storage
    ========================================================================== */
 
 (() => {
-  const TOKEN_KEY = 'pulse_auth_token';
+  const TOKEN_KEY = 'tarik_auth_token';
 
   function getToken() {
     try {
@@ -74,7 +74,7 @@
     return data;
   }
 
-  window.PulseAPI = {
+  window.TarikAPI = {
     getToken,
     setToken,
     ApiError,

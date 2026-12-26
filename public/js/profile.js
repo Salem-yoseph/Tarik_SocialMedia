@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pulse Social — Profile Page Logic (profile.html)
+   Tarik (ታሪክ) — Profile Page Logic (profile.html)
    ========================================================================== */
 
 (() => {
@@ -17,18 +17,18 @@
     const pathMatch = window.location.pathname.match(/^\/profile\/([^/]+)$/);
     if (pathMatch) return decodeURIComponent(pathMatch[1]);
 
-    if (PulseUI.state.currentUser) {
-      return PulseUI.state.currentUser.username;
+    if (TarikUI.state.currentUser) {
+      return TarikUI.state.currentUser.username;
     }
     return null;
   }
 
   function renderProfileHeader(user) {
     viewedProfile = user;
-    document.title = `${user.fullName} (@${user.username}) — Pulse`;
+    document.title = `${user.fullName} (@${user.username}) — Tarik`;
     document.getElementById('profile-page-heading').textContent = user.fullName;
 
-    const isSelf = PulseUI.state.currentUser && PulseUI.state.currentUser.id === user.id;
+    const isSelf = TarikUI.state.currentUser && TarikUI.state.currentUser.id === user.id;
     const actionBtnHtml = isSelf
       ? `<button type="button" class="btn btn-secondary" id="edit-profile-btn">Edit Profile</button>`
       : `<button type="button" class="btn ${user.isFollowing ? 'btn-secondary follow-btn is-following' : 'btn-primary follow-btn'}" data-follow-user="${user.id}" data-following="${user.isFollowing ? 'true' : 'false'}">${user.isFollowing ? 'Following' : 'Follow'}</button>`;
@@ -39,15 +39,15 @@
         <div class="profile-cover" aria-hidden="true"></div>
         <div class="profile-body">
           <div class="profile-top-row">
-            ${PulseUI.renderAvatar(user, 'avatar-lg')}
+            ${TarikUI.renderAvatar(user, 'avatar-lg')}
             <div>${actionBtnHtml}</div>
           </div>
-          <h2 class="profile-name">${PulseUI.escapeHtml(user.fullName)}</h2>
-          <div class="profile-handle">@${PulseUI.escapeHtml(user.username)}</div>
-          ${user.bio ? `<p class="profile-bio">${PulseUI.escapeHtml(user.bio)}</p>` : `<p class="profile-bio" style="color:var(--text-muted); font-style:italic;">No bio added yet.</p>`}
+          <h2 class="profile-name">${TarikUI.escapeHtml(user.fullName)}</h2>
+          <div class="profile-handle">@${TarikUI.escapeHtml(user.username)}</div>
+          ${user.bio ? `<p class="profile-bio">${TarikUI.escapeHtml(user.bio)}</p>` : `<p class="profile-bio" style="color:var(--text-muted); font-style:italic;">No bio added yet.</p>`}
           <div class="profile-joined">
-            ${PulseUI.icons.calendar}
-            <span>Joined ${PulseUI.escapeHtml(PulseUI.formatJoinDate(user.createdAt))}</span>
+            ${TarikUI.icons.calendar}
+            <span>Joined ${TarikUI.escapeHtml(TarikUI.formatJoinDate(user.createdAt))}</span>
           </div>
           <div class="profile-stats">
             <span class="stat-item"><strong class="stat-value" id="stat-posts-count">${user.postsCount}</strong> ${user.postsCount === 1 ? 'post' : 'posts'}</span>
@@ -64,12 +64,12 @@
 
     document.getElementById('edit-profile-btn')?.addEventListener('click', openEditProfileDialog);
     document.getElementById('open-followers-btn')?.addEventListener('click', () => {
-      PulseUI.openConnectionsDialog(user.username, 'followers');
+      TarikUI.openConnectionsDialog(user.username, 'followers');
     });
     document.getElementById('open-following-btn')?.addEventListener('click', () => {
-      PulseUI.openConnectionsDialog(user.username, 'following');
+      TarikUI.openConnectionsDialog(user.username, 'following');
     });
-    PulseUI.bindFollowButtons(container);
+    TarikUI.bindFollowButtons(container);
   }
 
   async function loadProfileAndPosts() {
@@ -86,16 +86,16 @@
         </div>
       `;
       postsContainer.innerHTML = '';
-      document.getElementById('profile-signin-btn')?.addEventListener('click', () => PulseUI.openAuthDialog('login'));
+      document.getElementById('profile-signin-btn')?.addEventListener('click', () => TarikUI.openAuthDialog('login'));
       return;
     }
 
-    postsContainer.innerHTML = PulseUI.renderSkeletonPosts(2);
+    postsContainer.innerHTML = TarikUI.renderSkeletonPosts(2);
     try {
-      const { user } = await PulseAPI.getUserProfile(identifier);
+      const { user } = await TarikAPI.getUserProfile(identifier);
       renderProfileHeader(user);
 
-      const postData = await PulseAPI.getPosts({ username: user.username, limit: 30, offset: 0 });
+      const postData = await TarikAPI.getPosts({ username: user.username, limit: 30, offset: 0 });
       postsMap.clear();
       postsContainer.innerHTML = '';
 
@@ -104,9 +104,9 @@
           <div class="empty-state">
             <h3>No posts yet</h3>
             <p>${
-              PulseUI.state.currentUser && PulseUI.state.currentUser.id === user.id
+              TarikUI.state.currentUser && TarikUI.state.currentUser.id === user.id
                 ? 'Share your first post from the home feed!'
-                : `@${PulseUI.escapeHtml(user.username)} hasn't posted yet.`
+                : `@${TarikUI.escapeHtml(user.username)} hasn't posted yet.`
             }</p>
             <a href="/" class="btn btn-secondary">Go to Feed</a>
           </div>
@@ -116,9 +116,9 @@
 
       postData.posts.forEach((p) => {
         postsMap.set(p.id, p);
-        postsContainer.insertAdjacentHTML('beforeend', PulseUI.renderPostCard(p));
+        postsContainer.insertAdjacentHTML('beforeend', TarikUI.renderPostCard(p));
       });
-      PulseUI.bindPostCardEvents(postsContainer, postsMap);
+      TarikUI.bindPostCardEvents(postsContainer, postsMap);
 
       // Jump to anchored post if linked from search
       if (window.location.hash.startsWith('#post-')) {
@@ -131,7 +131,7 @@
       profileContainer.innerHTML = `
         <div class="empty-state">
           <h3>Profile not found</h3>
-          <p>${PulseUI.escapeHtml(err.message)}</p>
+          <p>${TarikUI.escapeHtml(err.message)}</p>
           <a href="/" class="btn btn-primary">Back to Explore</a>
         </div>
       `;
@@ -155,13 +155,13 @@
         : '';
     document.getElementById('edit-profile-avatar-file').value = '';
     document.getElementById('edit-profile-error').classList.add('hidden');
-    document.getElementById('edit-avatar-preview').innerHTML = PulseUI.renderAvatar(viewedProfile, 'avatar-lg');
+    document.getElementById('edit-avatar-preview').innerHTML = TarikUI.renderAvatar(viewedProfile, 'avatar-lg');
     document.getElementById('edit-profile-dialog').showModal();
   }
 
   function setupEditProfileDialog() {
     const dialog = document.getElementById('edit-profile-dialog');
-    PulseUI.enableLightDismiss(dialog);
+    TarikUI.enableLightDismiss(dialog);
 
     const fileInput = document.getElementById('edit-profile-avatar-file');
     const urlInput = document.getElementById('edit-profile-avatar-url');
@@ -198,11 +198,11 @@
       avatarFile = null;
       avatarRemoveFlag = false;
       fileInput.value = '';
-      const valid = PulseUI.safeUrl(val);
+      const valid = TarikUI.safeUrl(val);
       if (valid) {
-        previewWrap.innerHTML = `<span class="avatar avatar-lg"><img src="${PulseUI.escapeHtml(valid)}" alt="Avatar preview"></span>`;
+        previewWrap.innerHTML = `<span class="avatar avatar-lg"><img src="${TarikUI.escapeHtml(valid)}" alt="Avatar preview"></span>`;
       } else {
-        previewWrap.innerHTML = PulseUI.renderAvatar({ ...viewedProfile, avatarUrl: '' }, 'avatar-lg');
+        previewWrap.innerHTML = TarikUI.renderAvatar({ ...viewedProfile, avatarUrl: '' }, 'avatar-lg');
       }
     });
 
@@ -211,7 +211,7 @@
       avatarRemoveFlag = true;
       fileInput.value = '';
       urlInput.value = '';
-      previewWrap.innerHTML = PulseUI.renderAvatar({ ...viewedProfile, avatarUrl: '' }, 'avatar-lg');
+      previewWrap.innerHTML = TarikUI.renderAvatar({ ...viewedProfile, avatarUrl: '' }, 'avatar-lg');
     });
 
     document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
@@ -242,12 +242,12 @@
           fd.append('avatarUrl', avatarUrl);
         }
 
-        const data = await PulseAPI.updateProfile(fd);
-        PulseUI.state.currentUser = data.user;
-        PulseUI.updateShellAuthUI();
+        const data = await TarikAPI.updateProfile(fd);
+        TarikUI.state.currentUser = data.user;
+        TarikUI.updateShellAuthUI();
         dialog.close();
         await loadProfileAndPosts();
-        PulseUI.showToast('Profile updated!', 'success');
+        TarikUI.showToast('Profile updated!', 'success');
       } catch (err) {
         errBox.textContent = err.message || 'Could not update profile.';
         errBox.classList.remove('hidden');
@@ -259,21 +259,21 @@
   }
 
   function setupCallbacks() {
-    PulseUI.state.onAuthChange = () => {
+    TarikUI.state.onAuthChange = () => {
       loadProfileAndPosts();
-      PulseUI.loadSuggestedUsers('suggested-users-list');
+      TarikUI.loadSuggestedUsers('suggested-users-list');
     };
 
-    PulseUI.state.onPostChange = (action, post) => {
+    TarikUI.state.onPostChange = (action, post) => {
       if (action === 'update' && post) {
         postsMap.set(post.id, post);
         const existing = document.getElementById(`post-${post.id}`);
         if (existing) {
           const temp = document.createElement('div');
-          temp.innerHTML = PulseUI.renderPostCard(post);
+          temp.innerHTML = TarikUI.renderPostCard(post);
           const nextEl = temp.firstElementChild;
           existing.replaceWith(nextEl);
-          PulseUI.bindPostCardEvents(nextEl.parentElement, postsMap);
+          TarikUI.bindPostCardEvents(nextEl.parentElement, postsMap);
         }
       } else if (action === 'delete' && post) {
         postsMap.delete(post.id);
@@ -286,7 +286,7 @@
       }
     };
 
-    PulseUI.state.onFollowChange = (userId, data) => {
+    TarikUI.state.onFollowChange = (userId, data) => {
       if (viewedProfile && viewedProfile.id === userId) {
         viewedProfile.isFollowing = data.isFollowing;
         viewedProfile.followersCount = data.followersCount;
@@ -294,8 +294,8 @@
         if (fc) fc.textContent = String(data.followersCount);
       } else if (
         viewedProfile &&
-        PulseUI.state.currentUser &&
-        viewedProfile.id === PulseUI.state.currentUser.id
+        TarikUI.state.currentUser &&
+        viewedProfile.id === TarikUI.state.currentUser.id
       ) {
         viewedProfile.followingCount = data.myFollowingCount;
         const fg = document.getElementById('stat-following-count');
@@ -307,10 +307,10 @@
   document.addEventListener('DOMContentLoaded', async () => {
     setupCallbacks();
     setupEditProfileDialog();
-    PulseUI.setupSearch('search-input', 'search-results', 'search-clear-btn');
+    TarikUI.setupSearch('search-input', 'search-results', 'search-clear-btn');
 
-    await PulseUI.initAuth();
+    await TarikUI.initAuth();
     await loadProfileAndPosts();
-    PulseUI.loadSuggestedUsers('suggested-users-list');
+    TarikUI.loadSuggestedUsers('suggested-users-list');
   });
 })();

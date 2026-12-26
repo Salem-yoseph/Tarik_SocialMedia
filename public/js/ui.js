@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pulse Social — Shared UI Utilities, Modals, Toasts, Posts & Comments
+   Tarik (ታሪክ) — Shared UI Utilities, Modals, Toasts, Posts & Comments
    ========================================================================== */
 
 (() => {
@@ -243,9 +243,10 @@
       <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
         <div class="dialog-inner">
           <div class="dialog-header">
-            <h1 id="auth-dialog-title" class="dialog-title">Welcome to Pulse</h1>
+            <h1 id="auth-dialog-title" class="dialog-title">Welcome to Tarik <span style="font-size:0.95rem; font-weight:600; color:var(--gold);">ታሪክ</span></h1>
             <button type="button" class="icon-btn" data-close-dialog="auth-dialog" aria-label="Close dialog">&times;</button>
           </div>
+          <p style="margin:-10px 0 14px; font-size:0.88rem; color:var(--text-muted);">Share Ethiopia's History &amp; Stories</p>
           <div class="tabs auth-tabs" role="tablist" aria-label="Authentication mode">
             <button type="button" class="tab-btn" role="tab" id="tab-login" aria-selected="true" data-auth-mode="login">Sign In</button>
             <button type="button" class="tab-btn" role="tab" id="tab-register" aria-selected="false" data-auth-mode="register">Create Account</button>
@@ -254,7 +255,7 @@
           <form id="login-form" novalidate>
             <div class="field">
               <label for="login-identifier">Email or username</label>
-              <input class="input" id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="maya@pulse.dev or maya.lin">
+              <input class="input" id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="selam@tarik.et or selam.tesfaye">
               <span class="error-msg">Please enter your email address or username.</span>
             </div>
             <div class="field">
@@ -268,9 +269,9 @@
             <div class="demo-accounts-box">
               <p>Try a seeded demo account (password: <strong>Password123!</strong>):</p>
               <div class="demo-chips">
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="maya.lin">Maya Lin</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="daniel.okafor">Daniel Okafor</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="elena.rossi">Elena Rossi</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="selam.tesfaye">Selam Tesfaye</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="dawit.bekele">Dawit Bekele</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="hana.girma">Hana Girma</button>
               </div>
             </div>
           </form>
@@ -427,18 +428,18 @@
       btn.disabled = true;
       btn.textContent = 'Creating account...';
       try {
-        const data = await PulseAPI.register({
+        const data = await TarikAPI.register({
           fullName: document.getElementById('reg-fullname').value.trim(),
           username: document.getElementById('reg-username').value.trim(),
           email: document.getElementById('reg-email').value.trim(),
           password: document.getElementById('reg-password').value,
         });
-        PulseAPI.setToken(data.token);
+        TarikAPI.setToken(data.token);
         state.currentUser = data.user;
         updateShellAuthUI();
         document.getElementById('auth-dialog').close();
         form.reset();
-        showToast(`Welcome to Pulse, ${data.user.fullName}!`, 'success');
+        showToast(`Welcome to Tarik, ${data.user.fullName}!`, 'success');
         if (typeof state.onAuthChange === 'function') state.onAuthChange(data.user);
       } catch (err) {
         errBox.textContent = err.message || 'Registration failed.';
@@ -487,7 +488,7 @@
         } else if (state.editingRemoveImage) {
           fd.append('removeImage', 'true');
         }
-        const data = await PulseAPI.updatePost(state.editingPostId, fd);
+        const data = await TarikAPI.updatePost(state.editingPostId, fd);
         document.getElementById('edit-post-dialog').close();
         showToast('Post updated.', 'success');
         if (typeof state.onPostChange === 'function') {
@@ -545,8 +546,8 @@
     btn.textContent = 'Signing in...';
     errBox.classList.add('hidden');
     try {
-      const data = await PulseAPI.login({ identifier, password });
-      PulseAPI.setToken(data.token);
+      const data = await TarikAPI.login({ identifier, password });
+      TarikAPI.setToken(data.token);
       state.currentUser = data.user;
       updateShellAuthUI();
       document.getElementById('auth-dialog').close();
@@ -563,7 +564,7 @@
   }
 
   function signOut() {
-    PulseAPI.setToken('');
+    TarikAPI.setToken('');
     state.currentUser = null;
     updateShellAuthUI();
     showToast('Signed out.', 'info');
@@ -610,8 +611,8 @@
     try {
       const data =
         kind === 'followers'
-          ? await PulseAPI.getFollowers(identifier)
-          : await PulseAPI.getFollowing(identifier);
+          ? await TarikAPI.getFollowers(identifier)
+          : await TarikAPI.getFollowing(identifier);
       if (!data.users.length) {
         listEl.innerHTML = `<p class="comments-empty">No ${kind === 'followers' ? 'followers' : 'followed accounts'} yet.</p>`;
         return;
@@ -635,7 +636,7 @@
 
   async function initAuth() {
     ensureSharedDialogs();
-    const token = PulseAPI.getToken();
+    const token = TarikAPI.getToken();
     if (!token) {
       state.currentUser = null;
       state.authReady = true;
@@ -643,10 +644,10 @@
       return null;
     }
     try {
-      const data = await PulseAPI.me();
+      const data = await TarikAPI.me();
       state.currentUser = data.user;
     } catch {
-      PulseAPI.setToken('');
+      TarikAPI.setToken('');
       state.currentUser = null;
     }
     state.authReady = true;
@@ -871,8 +872,8 @@
         btn.disabled = true;
         try {
           const data = currentlyFollowing
-            ? await PulseAPI.unfollowUser(userId)
-            : await PulseAPI.followUser(userId);
+            ? await TarikAPI.unfollowUser(userId)
+            : await TarikAPI.followUser(userId);
           syncFollowButtons(userId, data.isFollowing);
           if (typeof state.onFollowChange === 'function') {
             state.onFollowChange(userId, data);
@@ -912,8 +913,8 @@
         btn.disabled = true;
         try {
           const data = isLiked
-            ? await PulseAPI.unlikePost(postId)
-            : await PulseAPI.likePost(postId);
+            ? await TarikAPI.unlikePost(postId)
+            : await TarikAPI.likePost(postId);
           btn.dataset.liked = String(data.isLiked);
           btn.setAttribute('aria-pressed', String(data.isLiked));
           btn.setAttribute('aria-label', data.isLiked ? 'Unlike post' : 'Like post');
@@ -955,7 +956,7 @@
           confirmLabel: 'Delete Post',
           onConfirm: async () => {
             try {
-              await PulseAPI.deletePost(postId);
+              await TarikAPI.deletePost(postId);
               showToast('Post deleted.', 'success');
               if (typeof state.onPostChange === 'function') {
                 state.onPostChange('delete', { id: postId });
@@ -1002,7 +1003,7 @@
         const submitBtn = form.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         try {
-          const data = await PulseAPI.addComment(postId, content);
+          const data = await TarikAPI.addComment(postId, content);
           input.value = '';
           const listEl = document.getElementById(`comments-list-${postId}`);
           const emptyEl = listEl.querySelector('.comments-empty');
@@ -1035,7 +1036,7 @@
         const postId = Number(btn.dataset.postId);
         btn.disabled = true;
         try {
-          const data = await PulseAPI.deleteComment(commentId);
+          const data = await TarikAPI.deleteComment(commentId);
           const item = root.querySelector(`[data-comment-id="${commentId}"]`);
           item?.remove();
           updateCommentCount(postId, data.commentsCount);
@@ -1056,7 +1057,7 @@
     const listEl = document.getElementById(`comments-list-${postId}`);
     listEl.innerHTML = `<p class="comments-empty">Loading comments...</p>`;
     try {
-      const data = await PulseAPI.getComments(postId);
+      const data = await TarikAPI.getComments(postId);
       drawer.dataset.loaded = 'true';
       if (!data.comments.length) {
         listEl.innerHTML = `<p class="comments-empty">No comments yet. Start the conversation!</p>`;
@@ -1107,7 +1108,7 @@
         results.classList.remove('hidden');
         results.innerHTML = `<p class="comments-empty">Searching...</p>`;
         try {
-          const data = await PulseAPI.search(q);
+          const data = await TarikAPI.search(q);
           if (activeQuery !== q) return;
           if (!data.users.length && !data.posts.length) {
             results.innerHTML = `<p class="comments-empty">No users or posts matched "${escapeHtml(q)}".</p>`;
@@ -1145,7 +1146,7 @@
     const el = document.getElementById(containerId);
     if (!el) return;
     try {
-      const data = await PulseAPI.getSuggestedUsers(5);
+      const data = await TarikAPI.getSuggestedUsers(5);
       if (!data.users.length) {
         el.innerHTML = `<p class="comments-empty">No suggestions right now.</p>`;
         return;
@@ -1157,7 +1158,7 @@
     }
   }
 
-  window.PulseUI = {
+  window.TarikUI = {
     state,
     icons,
     escapeHtml,
