@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Social Feed</title>
+  <meta name="description" content="A modern full-stack social media platform for sharing stories, photos, and conversations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <span class="brand-text">Pulse</span>
+      </a>
+
+      <nav class="nav-list">
+        <a href="/?feed=explore" class="nav-item active" data-nav-feed="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span class="nav-label">Explore</span>
+        </a>
+        <a href="/?feed=following" class="nav-item" data-nav-feed="following">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">Following</span>
+        </a>
+        <a href="/profile.html" class="nav-item" data-nav-profile>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile</span>
+        </a>
+      </nav>
+
+      <button type="button" class="btn btn-primary sidebar-cta" data-focus-composer>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="sidebar-cta-label">New Post</span>
+      </button>
+
+      <div class="sidebar-footer" id="sidebar-account"></div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-col">
+      <header class="sticky-header">
+        <div class="header-top">
+          <a href="/" class="mobile-brand">
+            <span class="brand-mark" style="width:28px;height:28px;" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span>Pulse</span>
+          </a>
+          <h1 class="page-title">Home Feed</h1>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Feed view">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-feed-tab="explore">Explore</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-feed-tab="following">Following</button>
+        </div>
+      </header>
+
+      <!-- Mobile Live Search -->
+      <div class="mobile-search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label for="mobile-search-input" class="sr-only">Search people and posts</label>
+          <input type="search" id="mobile-search-input" class="search-input" placeholder="Search people or posts...">
+          <button type="button" id="mobile-search-clear-btn" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="mobile-search-results" class="card search-results hidden"></div>
+      </div>
+
+      <!-- Signed-out Callout -->
+      <section id="auth-banner" class="card auth-banner">
+        <div>
+          <h2>Join the conversation</h2>
+          <p>Share posts with photos, follow creators, like, and comment in real time.</p>
+        </div>
+        <div class="auth-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="banner-signin-btn">Sign In</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="banner-register-btn">Create Account</button>
+        </div>
+      </section>
+
+      <!-- Post Composer (logged in) -->
+      <section id="composer-card" class="card composer-card hidden" aria-label="Create a post">
+        <form id="composer-form" novalidate>
+          <div class="composer-row">
+            <div id="composer-avatar"></div>
+            <div class="composer-body">
+              <label for="post-content-input" class="sr-only">What's on your mind?</label>
+              <textarea id="post-content-input" class="composer-textarea" maxlength="1500" placeholder="Share a thought, update, or photo..."></textarea>
+
+              <div id="composer-url-row" class="composer-url-row hidden">
+                <label for="post-image-url" class="sr-only">Image URL</label>
+                <input type="url" id="post-image-url" class="input" placeholder="Paste an image URL (https://...)">
+              </div>
+
+              <div id="composer-preview" class="composer-preview hidden">
+                <img id="composer-preview-img" src="" alt="Selected upload preview">
+                <button type="button" class="preview-remove-btn" id="composer-remove-img" aria-label="Remove image">&times;</button>
+              </div>
+
+              <div id="composer-error" class="inline-error hidden" role="alert"></div>
+
+              <div class="composer-toolbar">
+                <div class="composer-tools">
+                  <input type="file" id="post-image-file" class="sr-only" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <button type="button" class="btn btn-ghost btn-sm" id="composer-photo-btn">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Upload Photo
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="toggle-url-btn">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    Image URL
+                  </button>
+                </div>
+                <div class="composer-meta">
+                  <span id="composer-char-count" class="char-count">0 / 1500</span>
+                  <button type="submit" class="btn btn-primary btn-sm" id="composer-submit-btn">Publish</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feed List -->
+      <section id="feed-list" class="feed-list" aria-live="polite" aria-label="Posts feed"></section>
+
+      <div id="load-more-wrap" class="load-more-wrap hidden">
+        <button type="button" class="btn btn-secondary" id="load-more-btn">Load more posts</button>
+      </div>
+    </main>
+
+    <!-- Right Rail -->
+    <aside class="right-rail" aria-label="Search and suggestions">
+      <section class="rail-card">
+        <h2 class="rail-title">Search</h2>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label for="search-input" class="sr-only">Search people and posts</label>
+          <input type="search" id="search-input" class="search-input" placeholder="Search people or posts...">
+          <button type="button" id="search-clear-btn" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+      </section>
+
+      <section class="rail-card">
+        <h2 class="rail-title">Who to follow</h2>
+        <div id="suggested-users-list" class="user-row-list">
+          <p class="comments-empty">Loading...</p>
+        </div>
+      </section>
+
+      <section class="rail-card demo-hint" id="rail-demo-card">
+        <h2 class="rail-title" style="margin-bottom:6px;">Demo Accounts</h2>
+        Try <strong>@maya.lin</strong>, <strong>@daniel.okafor</strong>, or <strong>@elena.rossi</strong> with password <strong>Password123!</strong> — or create your own account.
+      </section>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/?feed=explore" class="mobile-nav-btn active" data-nav-feed="explore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>Explore</span>
+    </a>
+    <a href="/?feed=following" class="mobile-nav-btn" data-nav-feed="following">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Following</span>
+    </a>
+    <button type="button" class="mobile-nav-btn" data-focus-composer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Post</span>
+    </button>
+    <a href="/profile.html" class="mobile-nav-btn" data-nav-profile>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <span class="brand-text">Pulse</span>
+      </a>
+
+      <nav class="nav-list">
+        <a href="/?feed=explore" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span class="nav-label">Explore</span>
+        </a>
+        <a href="/?feed=following" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">Following</span>
+        </a>
+        <a href="/profile.html" class="nav-item active" data-nav-profile>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebar-account"></div>
+    </aside>
+
+    <!-- Main Column -->
+    <main class="main-col">
+      <header class="sticky-header" style="padding-bottom:10px;">
+        <div class="header-top" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <a href="/" class="icon-btn" aria-label="Back to home feed" title="Back to feed">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+            <h1 class="page-title" id="profile-page-heading">Profile</h1>
+          </div>
+        </div>
+      </header>
+
+      <div id="profile-card-container"></div>
+
+      <h2 class="section-heading">Posts</h2>
+      <section id="profile-posts-list" class="feed-list" aria-label="User posts"></section>
+    </main>
+
+    <!-- Right Rail -->
+    <aside class="right-rail" aria-label="Search and suggestions">
+      <section class="rail-card">
+        <h2 class="rail-title">Search</h2>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label for="search-input" class="sr-only">Search people and posts</label>
+          <input type="search" id="search-input" class="search-input" placeholder="Search people or posts...">
+          <button type="button" id="search-clear-btn" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+      </section>
+
+      <section class="rail-card">
+        <h2 class="rail-title">Who to follow</h2>
+        <div id="suggested-users-list" class="user-row-list">
+          <p class="comments-empty">Loading...</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Edit Profile Dialog -->
+  <dialog id="edit-profile-dialog" closedby="any" aria-labelledby="edit-profile-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 id="edit-profile-title" class="dialog-title">Edit Profile</h1>
+        <button type="button" class="icon-btn" data-close-dialog="edit-profile-dialog" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="edit-profile-form" novalidate>
+        <div class="avatar-edit-row">
+          <div id="edit-avatar-preview"></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label for="edit-profile-avatar-file" class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Avatar</label>
+            <input type="file" id="edit-profile-avatar-file" class="sr-only" accept="image/jpeg,image/png,image/webp,image/gif">
+            <button type="button" class="btn btn-ghost btn-sm" id="edit-avatar-remove-btn">Remove Avatar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-profile-avatar-url">Or paste avatar URL</label>
+          <input type="url" id="edit-profile-avatar-url" class="input" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="edit-profile-fullname">Full name</label>
+          <input type="text" id="edit-profile-fullname" class="input" required minlength="2" maxlength="60">
+          <span class="error-msg">Full name must be between 2 and 60 characters.</span>
+        </div>
+        <div class="field">
+          <label for="edit-profile-bio">Bio</label>
+          <span class="hint">Up to 260 characters.</span>
+          <textarea id="edit-profile-bio" class="textarea" maxlength="260" rows="3" placeholder="Tell people a bit about yourself..."></textarea>
+        </div>
+        <div id="edit-profile-error" class="inline-error hidden" role="alert"></div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close-dialog="edit-profile-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="edit-profile-submit">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/?feed=explore" class="mobile-nav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>Explore</span>
+    </a>
+    <a href="/?feed=following" class="mobile-nav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Following</span>
+    </a>
+    <a href="/profile.html" class="mobile-nav-btn active" data-nav-profile>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
