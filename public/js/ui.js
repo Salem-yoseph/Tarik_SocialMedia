@@ -255,7 +255,7 @@
           <form id="login-form" novalidate>
             <div class="field">
               <label for="login-identifier">Email or username</label>
-              <input class="input" id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="selam@tarik.et or selam.tesfaye">
+              <input class="input" id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="selam@tarik.et or selam.bekele">
               <span class="error-msg">Please enter your email address or username.</span>
             </div>
             <div class="field">
@@ -269,9 +269,9 @@
             <div class="demo-accounts-box">
               <p>Try a seeded demo account (password: <strong>Password123!</strong>):</p>
               <div class="demo-chips">
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="selam.tesfaye">Selam Tesfaye</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="dawit.bekele">Dawit Bekele</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="hana.girma">Hana Girma</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="selam.bekele">Selam Bekele</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="dawit.tadesse">Dawit Tadesse</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-demo-login="meron.alemu">Meron Alemu</button>
               </div>
             </div>
           </form>

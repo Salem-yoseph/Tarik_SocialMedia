@@ -85,9 +85,9 @@ All seeded demo accounts use the password **`Password123!`**:
 
 | Name | Username | Email |
 | --- | --- | --- |
-| Selam Tesfaye | `selam.tesfaye` | `selam@tarik.et` |
-| Dawit Bekele | `dawit.bekele` | `dawit@tarik.et` |
-| Hana Girma | `hana.girma` | `hana@tarik.et` |
+| Selam Bekele | `selam.bekele` | `selam@tarik.et` |
+| Dawit Tadesse | `dawit.tadesse` | `dawit@tarik.et` |
+| Meron Alemu | `meron.alemu` | `meron@tarik.et` |
 
 ## Setup & Running Locally
 
