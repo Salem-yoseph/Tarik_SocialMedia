@@ -36,7 +36,7 @@ A complete, production-style Ethiopian heritage & history social media platform 
 ## Project Structure
 
 ```text
-CodeAlpha_SocialMedia/
+Tarik_SocialMedia/
 ├── backend/
 │   ├── config.js              # Environment config & paths
 │   ├── db.js                  # SQLite schema, WAL/FK setup, auto-seeding

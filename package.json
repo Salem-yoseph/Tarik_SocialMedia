@@ -1,5 +1,5 @@
 {
-  "name": "codealpha-social-media",
+  "name": "tarik-social-media",
   "version": "1.0.0",
   "description": "Tarik (ታሪክ) — Ethiopian heritage & history social media platform built with Node.js, Express, SQLite, and vanilla HTML/CSS/JS",
   "main": "backend/server.js",
