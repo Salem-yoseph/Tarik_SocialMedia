@@ -187,7 +187,7 @@ function seedIfEmpty() {
     const post3 = insertPost.run({
       user_id: meronId,
       content: 'Legend traces the origin of Ethiopian coffee to Kaffa, where every gathering still begins with the Jebena ceremony. Green beans are washed, roasted over charcoal, steeped in a clay jebena, and poured across three unhurried rounds — abol, tona, and baraka.',
-      image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/7/72/Coffee_ceremony_of_Ethiopia_and_Eritrea_4.jpg',
       created_at: minutesAgoIso(290),
       updated_at: minutesAgoIso(290),
     }).lastInsertRowid;
@@ -203,7 +203,7 @@ function seedIfEmpty() {
     const post5 = insertPost.run({
       user_id: selamId,
       content: 'Walking along the fortified walls of Harar Jugol feels like stepping through centuries of living heritage. Built in the 16th century with five historic gates, its winding ochre alleys shelter centuries-old mosques, vibrant markets, and celebrated Harari basketwork.',
-      image_url: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/City_Gate%2C_Harar_Jugol_%2814464345823%29.jpg',
+      image_url: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Street_Scene_outside_Walls_of_Old_City_%28Jugal%29_-_Harar_-_Ethiopia_%288749426763%29.jpg',
       created_at: minutesAgoIso(60 * 24),
       updated_at: minutesAgoIso(60 * 24),
     }).lastInsertRowid;
